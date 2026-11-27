@@ -466,7 +466,7 @@ func (a *Application) downloadsMove() error {
 			}
 		}
 
-		if d.Multi && d.Medium.Type == "Movie" && t.Progress < 100 {
+		if d.Medium.Type == "Movie" && t.Progress < 100 {
 			continue
 		}
 
@@ -479,7 +479,7 @@ func (a *Application) downloadsMove() error {
 
 		if d.Multi && d.Medium.Type == "Series" {
 			// update medium and add path
-			if files != nil && len(files) > 0 && a.Config.Production {
+			if len(files) > 0 && a.Config.Production {
 				moved = append(moved, files...)
 				if err := a.updateMedia(files); err != nil {
 					return d.Error(fae.Wrap(err, "update medium"))
@@ -502,7 +502,7 @@ func (a *Application) downloadsMove() error {
 			continue
 		}
 
-		if files == nil || len(files) == 0 {
+		if len(files) == 0 {
 			continue
 		}
 
